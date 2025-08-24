@@ -1,0 +1,24 @@
+# RAG Local Stack configuration
+storage_dir: ./storage
+index_dir: ./storage/index
+chunk:
+  target_chars: 1200
+  overlap_chars: 200
+  preserve_layout: true
+embedding:
+  model_name: BAAI/bge-small-en-v1.5   # small, fast, local
+  device: auto                         # 'cpu' or 'cuda' or 'auto'
+reranker:
+  enabled: true
+  model_name: BAAI/bge-reranker-base
+retriever:
+  top_k: 8
+  hybrid_bm25: true
+generator:
+  # Use a local LLM served by Ollama; e.g., 'llama3.1:8b' or 'mistral'
+  # Install Ollama: https://ollama.com and pull a model: `ollama pull llama3.1:8b`
+  provider: ollama
+  model: llama3.1:8b
+  host: http://localhost:11434
+ui:
+  highlight_color: [1.0, 0.0, 0.0]  # RGB normalized (red)
